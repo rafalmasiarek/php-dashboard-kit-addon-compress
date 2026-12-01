@@ -9,7 +9,11 @@
 
 *final class* — `rafalmasiarek\DashboardKitCompress\CompressAddon` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-compress/blob/main/src/CompressAddon.php#L25)
 
-Registers HTML output compression for a dashboard-kit application. Adds HtmlCompressMiddleware to the Slim application. Configuration is read from the 'compress' key of app.config in the container: Dashboard::create(__DIR__ . '/../', [ 'compress' => [ 'enabled' => true, 'exclude' => ['/api/', '~^/debug/~'], ], ]);
+Registers HTML output compression for a dashboard-kit application.
+
+Adds HtmlCompressMiddleware to the Slim application. Configuration is read from the 'compress' key of app.config in the container:
+
+Dashboard::create(__DIR__ . '/../', [ 'compress' => [ 'enabled' => true, 'exclude' => ['/api/', '~^/debug/~'], ], ]);
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -39,7 +43,11 @@ Add the HTML compression middleware to the Slim application.
 
 *final class* — `rafalmasiarek\DashboardKitCompress\HtmlCompressMiddleware` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-compress/blob/main/src/HtmlCompressMiddleware.php#L24)
 
-Compresses HTML responses by collapsing whitespace and stripping comments. Blocks where whitespace is significant are extracted before compression and restored afterwards: <script>, <style>, <pre>, <textarea>. Only responses with a text/html Content-Type are processed. All other responses (JSON, redirects, binary) pass through untouched.
+Compresses HTML responses by collapsing whitespace and stripping comments.
+
+Blocks where whitespace is significant are extracted before compression and restored afterwards: <script>, <style>, <pre>, <textarea>.
+
+Only responses with a text/html Content-Type are processed. All other responses (JSON, redirects, binary) pass through untouched.
 
 implements `MiddlewareInterface`
 
@@ -103,7 +111,9 @@ Process the request and compress the HTML response body.
 private static function compress(string $html): string
 ```
 
-Compress an HTML string. Steps: 1. Extract <!-- compress:off -->...<!-- compress:on --> blocks (highest priority, content is preserved byte-for-byte including any tags inside). 2. Extract <script>, <style>, <pre>, <textarea> blocks into placeholders. 3. Strip HTML comments (IE conditional comments <!--[if ...]> are preserved). 4. Collapse whitespace between adjacent tags. 5. Collapse runs of whitespace within text/attribute content to a single space. 6. Remove whitespace at placeholder boundaries (gaps left by steps 4/5). 7. Restore all extracted blocks.
+Compress an HTML string.
+
+Steps: 1. Extract <!-- compress:off -->...<!-- compress:on --> blocks (highest priority, content is preserved byte-for-byte including any tags inside). 2. Extract <script>, <style>, <pre>, <textarea> blocks into placeholders. 3. Strip HTML comments (IE conditional comments <!--[if ...]> are preserved). 4. Collapse whitespace between adjacent tags. 5. Collapse runs of whitespace within text/attribute content to a single space. 6. Remove whitespace at placeholder boundaries (gaps left by steps 4/5). 7. Restore all extracted blocks.
 
 | Param | Type | Description |
 |---|---|---|
